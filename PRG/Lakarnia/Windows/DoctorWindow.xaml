@@ -1,0 +1,401 @@
+﻿<Window x:Class="Lakarnia.DoctorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Lakarnia"
+        Title="Лякарня - Кабинет врача" Height="750" Width="1300"
+        WindowStartupLocation="CenterScreen" MinHeight="650" MinWidth="1000"
+        AllowsTransparency="True" WindowStyle="None"
+        Background="Transparent">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="MedicalGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0F2027" Offset="0"/>
+            <GradientStop Color="#203A43" Offset="0.5"/>
+            <GradientStop Color="#2C5364" Offset="1"/>
+        </LinearGradientBrush>
+
+        <local:BoolToStatusConverter x:Key="BoolToStatusConverter"/>
+        <local:BoolToColorConverter x:Key="BoolToColorConverter"/>
+
+        <!-- Стиль PrimaryButton -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#2C5364"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#B0C4DE"/>
+                    <Setter Property="Opacity" Value="0.6"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стиль SuccessButton -->
+        <Style x:Key="SuccessButton" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#A5D6A7"/>
+                    <Setter Property="Opacity" Value="0.6"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стиль SecondaryButton -->
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="MinWidth" Value="100"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#6BA5C9"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#B0C4DE"/>
+                    <Setter Property="Opacity" Value="0.6"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стиль TabItem -->
+        <Style TargetType="TabItem">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="25,12"/>
+            <Setter Property="Background" Value="#E8F0F8"/>
+            <Setter Property="Foreground" Value="#203A43"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8,8,0,0" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="ContentSite" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                            ContentSource="Header" RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="White"/>
+                                <Setter Property="Foreground" Value="#2C5364"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Стиль DataGrid -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F5F9FC"/>
+            <Setter Property="RowHeight" Value="40"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderBrush" Value="#D4E8F7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserSortColumns" Value="True"/>
+            <Setter Property="CanUserReorderColumns" Value="False"/>
+            <Setter Property="CanUserResizeColumns" Value="True"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="RowDetailsVisibilityMode" Value="Collapsed"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        </Style>
+
+        <!-- Стиль для строк DataGrid -->
+        <Style TargetType="DataGridRow">
+            <Setter Property="IsEnabled" Value="True"/>
+            <EventSetter Event="MouseDoubleClick" Handler="DataGridRow_MouseDoubleClick"/>
+        </Style>
+
+        <!-- Стиль для ячеек -->
+        <Style TargetType="DataGridCell">
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+
+        <!-- Стиль SearchTextBox -->
+        <Style x:Key="SearchTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#B0C4DE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="5,0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Стиль для красивого отображения расписания -->
+        <Style x:Key="ScheduleCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="BorderBrush" Value="#D4E8F7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="5" ShadowDepth="1" Color="#CCCCCC" Opacity="0.3"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FormDiagnosisBox" TargetType="TextBox">
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Background" Value="#F5F9FC"/>
+            <Setter Property="BorderBrush" Value="#B0C4DE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Top"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#2C5364"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="15" Background="White" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="Black" Opacity="0.25"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя панель -->
+            <Border Grid.Row="0" Background="{StaticResource MedicalGradient}" CornerRadius="15,15,0,0">
+                <Grid>
+                    <StackPanel VerticalAlignment="Center" Margin="20,10">
+                        <TextBlock Text="🏥 ЛЯКАРНЯ" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="Кабинет врача" FontSize="11" Foreground="#B0FFFFFF"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,15,0">
+                        <Button x:Name="MinimizeButton" Content="─" Width="30" Height="30" FontSize="16" FontWeight="Bold" Cursor="Hand"
+                                Background="Transparent" BorderThickness="0" Foreground="White" ToolTip="Свернуть"/>
+                        <Button x:Name="CloseButton" Content="✕" Width="30" Height="30" FontSize="14" FontWeight="Bold" Cursor="Hand"
+                                Background="Transparent" BorderThickness="0" Foreground="White" Margin="5,0,0,0" ToolTip="Закрыть"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Меню -->
+            <Menu Grid.Row="1" Background="#F0F8FF" BorderBrush="#D4E8F7" BorderThickness="0,0,0,1" Height="35" VerticalAlignment="Top">
+                <MenuItem Header="Файл" Foreground="#203A43">
+                    <MenuItem Header="📊 Экспорт записей" Click="ExportAppointments_Click" InputGestureText="Ctrl+E"/>
+                    <Separator/>
+                    <MenuItem Header="⚙️ Настройки" Click="Settings_Click" InputGestureText="Ctrl+S"/>
+                    <Separator/>
+                    <MenuItem Header="🚪 Выйти из аккаунта" Click="Logout_Click" InputGestureText="Ctrl+Q"/>
+                    <Separator/>
+                    <MenuItem Header="❌ Выход" Click="Exit_Click" InputGestureText="Alt+F4"/>
+                </MenuItem>
+                <MenuItem Header="Справка" Foreground="#203A43">
+                    <MenuItem Header="ℹ️ О программе" Click="About_Click" InputGestureText="F1"/>
+                    <MenuItem Header="❓ Помощь" Click="Help_Click" InputGestureText="Ctrl+H"/>
+                </MenuItem>
+            </Menu>
+
+            <!-- TabControl -->
+            <TabControl x:Name="MainTabControl" Grid.Row="1" Margin="15,45,15,10" Background="White">
+
+                <!-- Вкладка: Мои записи -->
+                <TabItem Header="📋 Мои записи">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="#F5F9FC" Padding="10" CornerRadius="8" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="searchBox" Style="{StaticResource SearchTextBox}" Grid.Column="0"
+                                         TextChanged="SearchBox_TextChanged" ToolTip="Поиск по пациенту"/>
+                                <Button x:Name="clearSearchButton" Grid.Column="1" Width="80" Content="🗑️ Сброс" Margin="5,0,0,0"
+                                        Click="ClearSearch_Click" Style="{StaticResource SecondaryButton}"/>
+                            </Grid>
+                        </Border>
+
+                        <DataGrid x:Name="appointmentsGrid" Grid.Row="1" SelectionChanged="AppointmentsGrid_SelectionChanged"
+                                  AutoGenerateColumns="False" CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                <DataGridTextColumn Header="👤 Пациент" Binding="{Binding Patient.FullName}" Width="*"/>
+                                <DataGridTextColumn Header="📅 Дата" Binding="{Binding AppointmentDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                                <DataGridTextColumn Header="⏰ Время" Binding="{Binding StartTime}" Width="80"/>
+                                <DataGridTemplateColumn Header="🏥 Диагноз" Width="130">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding DiagnosisStatus}" 
+                           Foreground="{Binding DiagnosisColor}"
+                           FontWeight="SemiBold"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="💊 Лечение" Width="140">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding TreatmentStatus}" 
+                           Foreground="{Binding TreatmentColor}"
+                           FontWeight="SemiBold"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="✅ Статус" Width="90">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding IsCompleted, Converter={StaticResource BoolToStatusConverter}}"
+                           Foreground="{Binding IsCompleted, Converter={StaticResource BoolToColorConverter}}"
+                           FontWeight="SemiBold"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Row="2" Background="#F5F9FC" Padding="12" Margin="0,10,0,0" CornerRadius="8">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button x:Name="newAppointmentButton" Content="➕ Новая запись" MinWidth="130" 
+                                        Click="NewAppointment_Click" Style="{StaticResource PrimaryButton}"/>
+                                <Button x:Name="setDiagnosisButton" Content="🏥 Диагноз" MinWidth="110" Margin="10,0,0,0"
+                                        Click="SetDiagnosis_Click" Style="{StaticResource PrimaryButton}" IsEnabled="False"/>
+                                <Button x:Name="setTreatmentButton" Content="💊 Лечение" MinWidth="110" Margin="10,0,0,0"
+                                        Click="SetTreatment_Click" Style="{StaticResource PrimaryButton}" IsEnabled="False"/>
+                                <Button x:Name="completeAppointmentButton" Content="✅ Завершить" MinWidth="110" Margin="10,0,0,0"
+                                        Click="CompleteAppointment_Click" Style="{StaticResource SuccessButton}" IsEnabled="False"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- Вкладка: Моё расписание (переделанная) -->
+                <TabItem Header="📅 Моё расписание">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Background="#F5F9FC" Padding="12" CornerRadius="8" Margin="0,0,0,15">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button x:Name="editScheduleButton" Content="✏️ Редактировать расписание" MinWidth="200" 
+                                        Click="EditScheduleButton_Click" Style="{StaticResource PrimaryButton}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="1" Background="#F5F9FC" Padding="15" CornerRadius="8" BorderBrush="#D4E8F7" BorderThickness="1">
+                            <ItemsControl x:Name="scheduleItemsControl">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource ScheduleCard}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="120"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="80"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding DayName}" FontSize="14" FontWeight="Bold" Foreground="#2C5364" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding TimeRange}" FontSize="13" Foreground="#203A43" VerticalAlignment="Center"/>
+                                                <Border Grid.Column="2" Background="#4CAF50" CornerRadius="4" Padding="8,4" HorizontalAlignment="Center">
+                                                    <TextBlock Text="Работает" FontSize="11" Foreground="White" FontWeight="SemiBold"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+
+                        <Border Grid.Row="2" Background="#F5F9FC" Padding="12" Margin="0,15,0,0" CornerRadius="8">
+                            <TextBlock x:Name="scheduleInfoText" Text="Здесь отображается ваше рабочее расписание" 
+                                       Foreground="#6BA5C9" FontSize="12" HorizontalAlignment="Center" FontStyle="Italic"/>
+                        </Border>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <!-- Status Bar -->
+            <StatusBar Grid.Row="2" Background="#F0F8FF" BorderBrush="#D4E8F7" BorderThickness="0,1,0,0" Height="35">
+                <StatusBarItem>
+                    <TextBlock x:Name="statusText" Text="Добро пожаловать" Foreground="#2C5364" FontSize="12"/>
+                </StatusBarItem>
+                <Separator/>
+                <StatusBarItem>
+                    <TextBlock x:Name="doctorInfoText" Foreground="#2C5364" FontSize="12"/>
+                </StatusBarItem>
+                <Separator/>
+                <StatusBarItem>
+                    <TextBlock x:Name="timeText" Foreground="#2C5364" FontSize="12"/>
+                </StatusBarItem>
+            </StatusBar>
+        </Grid>
+    </Border>
+</Window>

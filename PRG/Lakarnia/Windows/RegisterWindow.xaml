@@ -1,0 +1,167 @@
+﻿<Window x:Class="Lakarnia.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация - Лякарня" Height="750" Width="580"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        AllowsTransparency="True" WindowStyle="None"
+        Background="Transparent">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="MedicalGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0F2027" Offset="0"/>
+            <GradientStop Color="#203A43" Offset="0.5"/>
+            <GradientStop Color="#2C5364" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Стиль для текстового поля с плейсхолдером -->
+        <Style x:Key="FormTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Background" Value="#F5F9FC"/>
+            <Setter Property="BorderBrush" Value="#B0C4DE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <Grid>
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="12,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="Placeholder" 
+                                           Text="{TemplateBinding Tag}"
+                                           Foreground="#999999"
+                                           FontSize="13"
+                                           VerticalAlignment="Center"
+                                           Margin="12,0,0,0"
+                                           IsHitTestVisible="False"
+                                           Visibility="Collapsed"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="Placeholder" Property="Visibility" Value="Collapsed"/>
+                                <Setter Property="BorderBrush" Value="#2C5364"/>
+                                <Setter Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Стиль для поля пароля -->
+        <Style x:Key="FormPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Background" Value="#F5F9FC"/>
+            <Setter Property="BorderBrush" Value="#B0C4DE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#2C5364"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DialogButton" TargetType="Button">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="MinWidth" Value="150"/>
+            <Setter Property="Padding" Value="30,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="15" Background="White" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="Black" Opacity="0.25"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <Border Grid.Row="0" Background="{StaticResource MedicalGradient}" CornerRadius="15,15,0,0" Height="65">
+                <Grid>
+                    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0">
+                        <TextBlock Text="🏥 ЛЯКАРНЯ" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="Регистрация нового пациента" FontSize="11" Foreground="#B0FFFFFF"/>
+                    </StackPanel>
+                    <Button x:Name="CloseButton" Content="✕" Width="30" Height="30" 
+                            FontSize="14" FontWeight="Bold" Cursor="Hand"
+                            Background="Transparent" BorderThickness="0"
+                            Foreground="White" HorizontalAlignment="Right" Margin="0,0,15,0"
+                            Click="Cancel_Click" ToolTip="Закрыть"/>
+                </Grid>
+            </Border>
+
+            <!-- Содержимое -->
+            <StackPanel Grid.Row="1" Margin="30,25,30,15">
+                <!-- ФИО с плейсхолдером -->
+                <TextBlock Text="👤 ФИО:*" Foreground="#203A43" Margin="0,0,0,5" FontWeight="SemiBold" FontSize="13"/>
+                <TextBox x:Name="fullNameBox" Tag="Фамилия Имя Отчество" Style="{StaticResource FormTextBox}" TextChanged="FullNameBox_TextChanged"/>
+                <TextBlock x:Name="fullNameError" Text="" Foreground="#6BA5C9" FontSize="10" Margin="5,3,0,0" Height="16"/>
+
+                <!-- Телефон с плейсхолдером -->
+                <TextBlock Text="📞 Телефон:*" Foreground="#203A43" Margin="0,10,0,5" FontWeight="SemiBold" FontSize="13"/>
+                <TextBox x:Name="phoneBox" Tag="+375291234567" Style="{StaticResource FormTextBox}" TextChanged="PhoneBox_TextChanged"/>
+                <TextBlock x:Name="phoneError" Text="" Foreground="#6BA5C9" FontSize="10" Margin="5,3,0,0" Height="16"/>
+
+                <!-- Пароль -->
+                <TextBlock Text="🔒 Пароль:*" Foreground="#203A43" Margin="0,10,0,5" FontWeight="SemiBold" FontSize="13"/>
+                <PasswordBox x:Name="passwordBox" Style="{StaticResource FormPasswordBox}" PasswordChanged="PasswordBox_OnPasswordChanged"/>
+                <TextBlock x:Name="passwordError" Text="мин. 6 символов, 1 заглавная, 1 цифра" Foreground="#6BA5C9" FontSize="10" Margin="5,3,0,0" Height="16"/>
+
+                <!-- Подтверждение пароля -->
+                <TextBlock Text="✓ Подтверждение пароля:*" Foreground="#203A43" Margin="0,10,0,5" FontWeight="SemiBold" FontSize="13"/>
+                <PasswordBox x:Name="confirmPasswordBox" Style="{StaticResource FormPasswordBox}" PasswordChanged="ConfirmPasswordBox_OnPasswordChanged"/>
+                <TextBlock x:Name="confirmError" Text="Повторно введите пароль" Foreground="#6BA5C9" FontSize="10" Margin="5,3,0,0" Height="16"/>
+
+                <!-- Дата рождения с плейсхолдером -->
+                <TextBlock Text="🎂 Дата рождения:*" Foreground="#203A43" Margin="0,10,0,5" FontWeight="SemiBold" FontSize="13"/>
+                <TextBox x:Name="birthDateBox" Tag="ДД.ММ.ГГГГ" Style="{StaticResource FormTextBox}" TextChanged="BirthDateBox_TextChanged"/>
+                <TextBlock x:Name="birthDateError" Text="" Foreground="#6BA5C9" FontSize="10" Margin="5,3,0,0" Height="16"/>
+
+                <!-- Email с плейсхолдером -->
+                <TextBlock Text="📧 Email" Foreground="#203A43" Margin="0,10,0,5" FontWeight="SemiBold" FontSize="13"/>
+                <TextBox x:Name="emailBox" Tag="example@mail.com" Style="{StaticResource FormTextBox}"/>
+                <TextBlock Text="необязательно" Foreground="#6BA5C9" FontSize="10" Margin="5,3,0,0" Height="16"/>
+            </StackPanel>
+
+            <!-- Кнопки с увеличенным отступом снизу -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,35">
+                <Button x:Name="registerButton" Content="✅ Зарегистрироваться" MinWidth="180" 
+                        Click="Register_Click" Background="#2C5364" Style="{StaticResource DialogButton}"
+                        Margin="0,0,15,0"/>
+                <Button Content="❌ Отмена" MinWidth="120" Click="Cancel_Click"
+                        Background="#6BA5C9" Style="{StaticResource DialogButton}"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

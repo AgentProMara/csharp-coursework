@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.6.11822.322 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lakarnia", "Lakarnia.csproj", "{F986AD06-7CD2-4B2E-A6CF-9B13D10745DF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F986AD06-7CD2-4B2E-A6CF-9B13D10745DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F986AD06-7CD2-4B2E-A6CF-9B13D10745DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F986AD06-7CD2-4B2E-A6CF-9B13D10745DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F986AD06-7CD2-4B2E-A6CF-9B13D10745DF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B7F08208-79AE-492E-8F50-E965BD0EAF05}
+	EndGlobalSection
+EndGlobal

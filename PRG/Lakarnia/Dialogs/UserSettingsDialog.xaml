@@ -1,0 +1,208 @@
+﻿<Window x:Class="Lakarnia.UserSettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Настройки профиля - Лякарня" Height="760" Width="480"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        AllowsTransparency="True" WindowStyle="None"
+        Background="Transparent">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="MedicalGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0F2027" Offset="0"/>
+            <GradientStop Color="#203A43" Offset="0.5"/>
+            <GradientStop Color="#2C5364" Offset="1"/>
+        </LinearGradientBrush>
+
+        <Style x:Key="DialogButton" TargetType="Button">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="MinWidth" Value="130"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="MinWidth" Value="130"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#2C5364"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButtonDisabled" TargetType="Button">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="MinWidth" Value="130"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Arrow"/>
+            <Setter Property="Foreground" Value="#999999"/>
+            <Setter Property="Background" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FormTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Background" Value="#F5F9FC"/>
+            <Setter Property="BorderBrush" Value="#B0C4DE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#2C5364"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="FormPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Background" Value="#F5F9FC"/>
+            <Setter Property="BorderBrush" Value="#B0C4DE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#2C5364"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ErrorTextBlock" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="#DC3545"/>
+            <Setter Property="Margin" Value="5,3,0,0"/>
+            <Setter Property="Height" Value="16"/>
+        </Style>
+
+        <Style x:Key="SuccessTextBlock" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="#28A745"/>
+            <Setter Property="Margin" Value="5,3,0,0"/>
+            <Setter Property="Height" Value="16"/>
+        </Style>
+
+        <Style x:Key="HintTextBlock" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="#6BA5C9"/>
+            <Setter Property="Margin" Value="5,3,0,0"/>
+            <Setter Property="Height" Value="16"/>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="15" Background="White" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="Black" Opacity="0.25"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="{StaticResource MedicalGradient}" CornerRadius="15,15,0,0" Height="60">
+                <Grid>
+                    <TextBlock Text="⚙️ Настройки профиля" FontSize="17" FontWeight="Bold" 
+                               Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Button x:Name="CloseButton" Content="✕" Width="30" Height="30" 
+                            FontSize="14" FontWeight="Bold" Cursor="Hand"
+                            Background="Transparent" BorderThickness="0"
+                            Foreground="White" HorizontalAlignment="Right" Margin="0,0,15,0"
+                            Click="Cancel_Click" ToolTip="Закрыть"/>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="1" Margin="35,20,35,10">
+                <!-- ФИО -->
+                <TextBlock Text="👤 ФИО:*" Foreground="#203A43" FontWeight="SemiBold" Margin="0,0,0,5" FontSize="13"/>
+                <TextBox x:Name="fullNameBox" Style="{StaticResource FormTextBox}" TextChanged="FullNameBox_TextChanged"/>
+                <TextBlock x:Name="fullNameError" Style="{StaticResource HintTextBlock}" Text=""/>
+
+                <!-- Телефон -->
+                <TextBlock Text="📞 Телефон:*" Foreground="#203A43" FontWeight="SemiBold" Margin="0,8,0,5" FontSize="13"/>
+                <TextBox x:Name="phoneBox" Style="{StaticResource FormTextBox}" TextChanged="PhoneBox_TextChanged"/>
+                <TextBlock x:Name="phoneError" Style="{StaticResource HintTextBlock}" Text=""/>
+
+                <!-- Email -->
+                <TextBlock Text="📧 Email:" Foreground="#203A43" FontWeight="SemiBold" Margin="0,8,0,5" FontSize="13"/>
+                <TextBox x:Name="emailBox" Style="{StaticResource FormTextBox}" TextChanged="EmailBox_TextChanged"/>
+                <TextBlock x:Name="emailError" Style="{StaticResource HintTextBlock}" Text="необязательно"/>
+
+                <!-- Смена пароля -->
+                <Border Background="#F5F9FC" CornerRadius="10" Padding="15" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="🔐 Смена пароля" FontSize="14" FontWeight="Bold" Foreground="#203A43" Margin="0,0,0,8"/>
+
+                        <TextBlock Text="Текущий пароль:" Foreground="#203A43" FontSize="12" Margin="0,0,0,5"/>
+                        <PasswordBox x:Name="currentPasswordBox" Style="{StaticResource FormPasswordBox}" PasswordChanged="CurrentPasswordBox_PasswordChanged"/>
+                        <TextBlock x:Name="currentPasswordError" Style="{StaticResource HintTextBlock}" Text=""/>
+
+                        <TextBlock Text="Новый пароль:" Foreground="#203A43" FontSize="12" Margin="0,8,0,5"/>
+                        <PasswordBox x:Name="newPasswordBox" Style="{StaticResource FormPasswordBox}" PasswordChanged="NewPasswordBox_PasswordChanged"/>
+                        <TextBlock x:Name="newPasswordError" Style="{StaticResource HintTextBlock}" Text="мин. 6 символов, 1 заглавная, 1 цифра"/>
+
+                        <TextBlock Text="Подтверждение пароля:" Foreground="#203A43" FontSize="12" Margin="0,8,0,5"/>
+                        <PasswordBox x:Name="confirmPasswordBox" Style="{StaticResource FormPasswordBox}" PasswordChanged="ConfirmPasswordBox_PasswordChanged"/>
+                        <TextBlock x:Name="confirmPasswordError" Style="{StaticResource HintTextBlock}" Text=""/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5,0,20">
+                <Button x:Name="saveButton" Content="✅ Сохранить" Width="160" 
+                        Click="Save_Click" Style="{StaticResource PrimaryButtonDisabled}" IsEnabled="False"/>
+                <Button Content="❌ Отмена" Width="130" Click="Cancel_Click" Margin="15,0,0,0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="#6BA5C9" CornerRadius="8" Padding="25,0">
+                                <TextBlock Text="❌ Отмена" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                                           Foreground="White" FontSize="14" FontWeight="SemiBold"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
